@@ -309,6 +309,15 @@
         animation: crownshine 3.6s ease-in-out infinite;
         mix-blend-mode: soft-light;
       }
+      .crown.has-logo {
+        width: auto;
+        aspect-ratio: auto;
+      }
+      .crown.has-logo img {
+        width: auto;
+        max-width: 140px;
+        filter: none;
+      }
       @keyframes crownshine {
         0%,
         55% {
@@ -2427,6 +2436,16 @@
      ============================================================ -->
     <script>
       const CONFIG = {
+        /* ===== YOUR OWN IMAGES =====================================
+           Put your photos in a folder named "images" next to index.html,
+           then write the file name in the  file: "..."  fields below.
+           • If a file is found  → your photo is shown.
+           • If it is missing    → the Unsplash demo photo is shown.
+           • Leave file: ""      → always use the Unsplash demo photo.
+           ========================================================== */
+        imageFolder: "images/",
+        logo: "images/logo.png", // your logo (PNG with transparent background). Missing → gold crown is used.
+
         phone: "9899963862",
         whatsapp: "919899963862",
         email: "info@thebagskingindia.com", // ← placeholder, replace
@@ -2436,9 +2455,16 @@
 
         // Unsplash helper: pass a photo id → sized URL (or paste any full image URL instead of an id)
         img: (id, w = 900) =>
-          id.startsWith("http")
-            ? id
-            : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`,
+          !id
+            ? ""
+            : id.startsWith("http") || id.startsWith("images/") || id.startsWith("./")
+              ? id
+              : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`,
+        // Returns [first choice, fallback]: your local file first, then the demo photo
+        pick(item, w = 900) {
+          const demo = this.img(item.photo, w);
+          return item.file ? [this.imageFolder + item.file, demo] : [demo, ""];
+        },
         // Icon helper (Iconify image URLs): icon('lucide/printer', '#F6E27A')
         icon: (name, color) =>
           `https://api.iconify.design/${name}.svg?color=${encodeURIComponent(color)}`,
@@ -2446,28 +2472,32 @@
         // Hero floating bag photos — replace with photos of YOUR printed bags
         hero: [
           {
-            photo: "photo-1591561954557-26941169b49e",
+            file: "hero-1.jpg",
+            photo: "images/bag1.webp",
             label: "Caterers",
             pos: "left:2%;top:14%;width:40%;",
             tilt: -6,
             depth: 18,
           },
           {
-            photo: "photo-1607082348824-0a96f2a4b9da",
+            file: "hero-2.jpg",
+            photo: "images/bag2.webp",
             label: "FMCG",
             pos: "right:3%;top:3%;width:38%;",
             tilt: 5,
             depth: -14,
           },
           {
-            photo: "photo-1597484661643-2f5fef640dd1",
+            file: "hero-3.jpg",
+            photo: "images/bag3.webp",
             label: "Cosmetics",
             pos: "left:9%;bottom:2%;width:38%;",
             tilt: 4,
             depth: -22,
           },
           {
-            photo: "photo-1472851294608-062f824d29cc",
+            file: "hero-4.jpg",
+            photo: "images/bag4.webp",
             label: "Retail",
             pos: "right:1%;bottom:7%;width:40%;",
             tilt: -4,
@@ -2521,43 +2551,49 @@
         products: [
           {
             id: "nonwoven",
+            file: "product-nonwoven.jpg",
             popular: true,
-            photo: "photo-1591561954557-26941169b49e",
+            photo: "images/bag1.webp",
             name: "Non-Woven Printed Bags",
             desc: "Durable, reusable and fully custom-printed – the everyday favourite for brand promotion.",
           },
           {
             id: "laminated",
+            file: "product-laminated.jpg",
             popular: true,
-            photo: "photo-1607082348824-0a96f2a4b9da",
+            photo: "images/bag2.webp",
             name: "Laminated Carry Bags",
             desc: "Glossy or matte lamination for photo-quality prints and a premium finish.",
           },
           {
             id: "loop",
+            file: "product-loop.jpg",
             popular: false,
-            photo: "photo-1597484661643-2f5fef640dd1",
+            photo: "images/bag3.webp",
             name: "Loop Handle Bags",
             desc: "Comfortable stitched loop handles that carry heavier loads with ease.",
           },
           {
             id: "promo",
+            file: "product-promo.jpg",
             popular: false,
-            photo: "photo-1505236858219-8359eb29e329",
+            photo: "images/bag4.webp",
             name: "Promotional & Event Bags",
             desc: "Eye-catching giveaway bags for exhibitions, launches and campaigns.",
           },
           {
             id: "caterer",
+            file: "product-caterer.jpg",
             popular: true,
-            photo: "photo-1555244162-803834f70033",
+            photo: "images/bag1.webp",
             name: "Caterer & Wedding Bags",
             desc: "Elegant festive designs for sweets, return gifts and wedding hampers.",
           },
           {
             id: "retail",
+            file: "product-retail.jpg",
             popular: false,
-            photo: "photo-1472851294608-062f824d29cc",
+            photo: "images/bag3.webp",
             name: "Retail & FMCG Brand Bags",
             desc: "Bulk-ready branded bags that put your product in every customer's hand.",
           },
@@ -2606,73 +2642,85 @@
         // Gallery: cat = caterers | fmcg | retail | events ; ratio = tailwind aspect class
         gallery: [
           {
-            photo: "photo-1591561954557-26941169b49e",
+            file: "gallery-1.jpg",
+            photo: "images/bag1.webp",
             cat: "retail",
             ratio: "aspect-[4/5]",
             title: "Printed tote for a retail brand",
           },
           {
-            photo: "photo-1555244162-803834f70033",
+            file: "gallery-2.jpg",
+            photo: "images/bag2.webp",
             cat: "caterers",
             ratio: "aspect-[4/3]",
             title: "Caterer buffet & take-away bags",
           },
           {
-            photo: "photo-1542838132-92c53300491e",
+            file: "gallery-3.jpg",
+            photo: "images/bag3.webp",
             cat: "fmcg",
             ratio: "aspect-square",
             title: "FMCG grocery carry bags",
           },
           {
-            photo: "photo-1519741497674-611481863552",
+            file: "gallery-4.jpg",
+            photo: "images/bag4.webp",
             cat: "events",
             ratio: "aspect-[3/4]",
             title: "Wedding return-gift bags",
           },
           {
-            photo: "photo-1441986300917-64674bd600d8",
+            file: "gallery-5.jpg",
+            photo: "images/bag5.jpeg",
             cat: "retail",
             ratio: "aspect-[4/3]",
             title: "Garment store branded bags",
           },
           {
-            photo: "photo-1556228578-8c89e6adf883",
+            file: "gallery-6.jpg",
+            photo: "images/bag6.jpeg",
             cat: "fmcg",
             ratio: "aspect-[4/5]",
             title: "Cosmetic brand promo bags",
           },
           {
-            photo: "photo-1511795409834-ef04bbd61622",
+            file: "gallery-7.jpg",
+            photo: "images/bag7.webp",
             cat: "events",
             ratio: "aspect-[4/3]",
             title: "Event & reception hampers",
           },
           {
-            photo: "photo-1607082348824-0a96f2a4b9da",
+            file: "gallery-8.jpg",
+            photo: "images/bag4.webp",
             cat: "retail",
             ratio: "aspect-square",
             title: "Laminated shopping bags",
           },
           {
-            photo: "photo-1513885535751-8b9238bd345a",
+            file: "gallery-9.jpg",
+            photo: "images/bag1.webp",
             cat: "caterers",
             ratio: "aspect-[3/4]",
             title: "Sweet-box carry bags",
           },
           {
-            photo: "photo-1578916171728-46686eac8d58",
+            file: "gallery-10.jpg",
+            photo: "images/bag2.webp",
             cat: "fmcg",
             ratio: "aspect-[4/3]",
             title: "Supermarket bulk bags",
           },
           {
-            photo: "photo-1505236858219-8359eb29e329",
+            file: "gallery-11.jpg",
+            photo: "images/bag3.webp",
             cat: "events",
             ratio: "aspect-[4/5]",
             title: "Exhibition giveaway bags",
           },
           {
-            photo: "photo-1556742049-0cfed4f6a45d",
+            file: "gallery-12.jpg",
+            photo: "images/bag4.webp",
             cat: "retail",
             ratio: "aspect-[4/3]",
             title: "Counter-ready shop bags",
@@ -2741,6 +2789,13 @@
           (e) => {
             const img = e.target;
             if (img.tagName !== "IMG" || img.id === "lbImg") return;
+            // 1) local file missing → try the demo/fallback image
+            if (img.dataset.fallback) {
+              const fb = img.dataset.fallback;
+              img.removeAttribute("data-fallback");
+              img.src = fb;
+              return;
+            }
             const holder = img.closest("[data-label]");
             if (holder) holder.classList.add("img-failed");
             else img.style.visibility = "hidden";
@@ -2750,13 +2805,14 @@
 
         /* ---------- Render: hero bag photos ---------- */
         $("#heroBags").innerHTML = CONFIG.hero
+          .map((b, i) => [b, i, CONFIG.pick(b, 600)])
           .map(
-            (b, i) => `
+            ([b, i, [src, fb]]) => `
     <div class="bag" data-depth="${b.depth}" style="${b.pos}">
       <div style="transform:rotate(${b.tilt}deg)"><div style="animation:float ${6.4 + i * 0.5}s ease-in-out ${-i * 1.5}s infinite">
         <div class="bag-card">
           <div class="frame" data-label="${esc(b.label)}">
-            <img src="${CONFIG.img(b.photo, 600)}" alt="Custom printed carry bag – ${esc(b.label)}" width="600" height="750" ${i > 1 ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" />
+            <img src="${src}" ${fb ? `data-fallback="${fb}"` : ""} alt="Custom printed carry bag – ${esc(b.label)}" width="600" height="750" ${i > 1 ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" />
           </div>
           <span class="tag px-3 py-1 rounded-full text-[.62rem] sm:text-[.7rem] font-semibold tracking-[.16em] uppercase text-navy bg-white/90 border border-gold/50 shadow">${esc(b.label)}</span>
         </div>
@@ -2790,11 +2846,12 @@
 
         /* ---------- Render: products ---------- */
         $("#productGrid").innerHTML = CONFIG.products
+          .map((p, i) => [p, i, CONFIG.pick(p, 800)])
           .map(
-            (p, i) => `
+            ([p, i, [src, fb]]) => `
     <article class="lux-card overflow-hidden flex flex-col reveal" style="--d:${(i % 3) * 0.08}s">
       <div class="zoom relative aspect-[4/3] overflow-hidden bg-navy/5" data-label="${esc(p.name)}">
-        <img src="${CONFIG.img(p.photo, 800)}" alt="${esc(p.name)} – custom printed by The Bags King India" loading="lazy" decoding="async" width="800" height="600" class="w-full h-full object-cover" />
+        <img src="${src}" ${fb ? `data-fallback="${fb}"` : ""} alt="${esc(p.name)} – custom printed by The Bags King India" loading="lazy" decoding="async" width="800" height="600" class="w-full h-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-navy/35 via-transparent to-transparent"></div>
         ${p.popular ? `<span class="absolute z-[2] top-4 left-4 px-3 py-1 rounded-full text-[.68rem] font-bold tracking-[.18em] uppercase text-navy bg-gradient-to-r from-gold-light via-gold to-gold-light shadow-gold">Popular</span>` : ""}
       </div>
@@ -2842,11 +2899,12 @@
 
         /* ---------- Render: gallery ---------- */
         $("#galleryGrid").innerHTML = CONFIG.gallery
+          .map((g, i) => [g, i, CONFIG.pick(g, 700)])
           .map(
-            (g, i) => `
+            ([g, i, [src, fb]]) => `
     <figure class="g-item mb-6" data-cat="${g.cat}">
       <button type="button" class="zoom group relative block w-full overflow-hidden rounded-3xl border border-gold/20 shadow-lux bg-gradient-to-br from-ivory to-navy/10 ${g.ratio}" data-index="${i}" data-label="${esc(g.title)}" aria-label="Open image: ${esc(g.title)}">
-        <img src="${CONFIG.img(g.photo, 700)}" alt="${esc(g.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+        <img src="${src}" ${fb ? `data-fallback="${fb}"` : ""} alt="${esc(g.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover" />
         <span class="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/0 to-transparent opacity-70 group-hover:opacity-100 transition duration-500"></span>
         <span class="absolute z-[2] left-5 right-5 bottom-4 text-left text-ivory text-sm font-medium translate-y-1 group-hover:translate-y-0 transition duration-500">${esc(g.title)}</span>
         <span class="absolute z-[2] top-4 right-4 w-9 h-9 rounded-full glass-dark grid place-items-center opacity-0 group-hover:opacity-100 transition duration-500" aria-hidden="true">
@@ -2885,6 +2943,17 @@
     </div>`,
           )
           .join("");
+
+        /* ---------- Your logo (images/logo.png) replaces the crown if the file exists ---------- */
+        if (CONFIG.logo) {
+          const test = new Image();
+          test.onload = () =>
+            $$(".crown img").forEach((im) => {
+              im.src = CONFIG.logo;
+              im.closest(".crown").classList.add("has-logo");
+            });
+          test.src = CONFIG.logo;
+        }
 
         /* ---------- Footer config ---------- */
         $("#cfgEmail").href = "mailto:" + CONFIG.email;
@@ -3109,10 +3178,12 @@
           const g = CONFIG.gallery[i];
           lbImg.style.opacity = 0;
           lbImg.onload = () => (lbImg.style.opacity = 1);
+          const [src, fb] = CONFIG.pick(g, 1600);
           lbImg.onerror = () => {
-            lbImg.style.opacity = 0;
+            if (fb && lbImg.src.indexOf(fb) === -1) lbImg.src = fb;
+            else lbImg.style.opacity = 0;
           };
-          lbImg.src = CONFIG.img(g.photo, 1600);
+          lbImg.src = src;
           lbImg.alt = g.title;
           $("#lbCap").textContent = g.title;
           $("#lbCount").textContent =
